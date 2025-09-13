@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<h2>Edit Recipe</h2>
+
+<form action="/recipes/<%= recipe._id %>?_method=PUT" method="POST" class="form">
+  <label>
+    Name
+    <input type="text" name="name" required value="<%= recipe.name %>">
+  </label>
+
+  <label>
+    Ingredients (comma separated)
+    <input type="text" name="ingredients" value="<%= recipe.ingredients.join(', ') %>">
+  </label>
+
+  <label>
+    Instructions
+    <textarea name="instructions" rows="6" required><%= recipe.instructions %></textarea>
+  </label>
+
+  <label>
+    Image URL
+    <input type="url" name="image" value="<%= recipe.image %>">
+  </label>
+
+  <label>
+    Prep time (minutes)
+    <input type="number" name="prepTime" min="0" value="<%= recipe.prepTime %>">
+  </label>
+
+  <label>
+    <input type="checkbox" name="vegetarian" <%= recipe.vegetarian ? 'checked' : '' %>> Vegetarian
+  </label>
+
+  <button type="submit">Update Recipe</button>
+</form>
+
+<%- include('partials/footer') %>

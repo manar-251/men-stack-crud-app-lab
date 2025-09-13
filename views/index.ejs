@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<h2>All Recipes</h2>
+
+<% if (recipes.length === 0) { %>
+  <p>No recipes yet. <a href="/recipes/new">Create one</a>.</p>
+<% } else { %>
+  <ul class="recipe-list">
+    <% recipes.forEach(recipe => { %>
+      <li class="recipe-card">
+        <h3><a href="/recipes/<%= recipe._id %>"><%= recipe.name %></a></h3>
+        <p>Prep: <%= recipe.prepTime %> min — <%= recipe.vegetarian ? 'Vegetarian' : 'Non-vegetarian' %></p>
+        <% if (recipe.image) { %>
+          <img src="<%= recipe.image %>" alt="<%= recipe.name %> image" class="thumb"/>
+        <% } %>
+        <div class="card-actions">
+          <a href="/recipes/<%= recipe._id %>">View</a>
+          <a href="/recipes/<%= recipe._id %>/edit">Edit</a>
+          <form action="/recipes/<%= recipe._id %>?_method=DELETE" method="POST" style="display:inline">
+            <button type="submit" onclick="return confirm('Delete this recipe?')">Delete</button>
+          </form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include('partials/footer') %>

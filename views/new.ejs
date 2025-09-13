@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<h2>New Recipe</h2>
+
+<form action="/recipes" method="POST" class="form">
+  <label>
+    Name
+    <input type="text" name="name" required>
+  </label>
+
+  <label>
+    Ingredients (comma separated)
+    <input type="text" name="ingredients" placeholder="eg. flour, sugar, milk">
+  </label>
+
+  <label>
+    Instructions
+    <textarea name="instructions" rows="6" required></textarea>
+  </label>
+
+  <label>
+    Image URL
+    <input type="url" name="image" placeholder="http://...">
+  </label>
+
+  <label>
+    Prep time (minutes)
+    <input type="number" name="prepTime" min="0" value="0">
+  </label>
+
+  <label>
+    <input type="checkbox" name="vegetarian"> Vegetarian
+  </label>
+
+  <button type="submit">Create Recipe</button>
+</form>
+
+<%- include('partials/footer') %>
